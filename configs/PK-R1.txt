@@ -1,4 +1,7 @@
-Current configuration : 1043 bytes
+PK-R1#show running-config 
+Building configuration...
+
+Current configuration : 1285 bytes
 !
 version 15.1
 service timestamps log datetime msec
@@ -62,10 +65,10 @@ interface GigabitEthernet0/0.40
  ip address 10.1.40.1 255.255.255.0
 !
 interface GigabitEthernet0/1
- no ip address
+ description WAN-TO-TP1-R1
+ ip address 172.16.1.1 255.255.255.252
  duplex auto
  speed auto
- shutdown
 !
 interface GigabitEthernet0/2
  no ip address
@@ -76,6 +79,14 @@ interface GigabitEthernet0/2
 interface Vlan1
  no ip address
  shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ network 10.1.10.0 0.0.0.255 area 0
+ network 10.1.20.0 0.0.0.255 area 0
+ network 10.1.40.0 0.0.0.255 area 0
+ network 172.16.1.0 0.0.0.3 area 0
 !
 ip classless
 !
