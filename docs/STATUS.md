@@ -1,13 +1,7 @@
-VAIHE 1 
-Tehty: PK-SW1 luotu ja nimetty. VLANit 10 HALLINTO, 20 MYYNTI ja 40 PALVELIN. Access-portit Fa0/1–Fa0/3. Trunk Gi0/1 (802.1Q, VLANit 10,20,40). PK-R1 (2911) alikäyttöliittymät Gi0/0.10, .20 ja .40 sekä gateway-IP:t. PC-päätteet HALLINTO ja MYYNTI sekä palvelin. Pingit toimivat VLANien välillä.
-Konfiguraatiot: PK-SW1 hostname, VLAN-luonti, access-portit, trunk Gi0/1. PK-R1 alikäyttöliittymät encapsulation dot1Q -tunnisteilla.
-Seuraava askel: Vaihe 2 eli useampi toimipiste (trunkit, STP, EtherChannel, OSPF). Ennen sitä tallennetaan konfiguraatiot repoon.
+Vaihe 1: PK-toimipisteen runko
 
-VAIHE 2
-Tehty:
-TP1-SW1 ja TP1-R1 luotu ja nimetty (hostname)
-TP1-SW1: VLAN 20 MYYNTI, Fa0/2 access VLAN 20:een (TP1-MYYNTI-PC1), Gi0/1 trunk (allowed VLAN 20) yhteydessä TP1-R1:een
-TP1-R1: Gi0/0.20 dot1Q 20 gatewayna VLAN 20:lle, Gi0/1 WAN-liitäntä PK-R1:een
-PK-R1 Gi0/1 WAN-liitäntänä
-OSPF 1 molemmilla reitittimillä, area 0, naapuruus FULL
-Ping TP1-MYYNTI-PC1 → 10.1.40.2 (PK:n palvelin) onnistui
+PK-toimipisteeseen rakennettiin ensimmäinen kytkin ja reititin. Kytkimeen luotiin VLANit 10 HALLINTO, 20 MYYNTI ja 40 PALVELIN, ja portit asetettiin access-tilaan. Kytkimen ja reitittimen välinen trunk kuljettaa VLANit 10, 20 ja 40 802.1Q-tunnisteilla. Reitittimeen tehtiin alikäyttöliittymät Gi0/0.10, .20 ja .40 gateway-osoitteineen. Toimipisteen päätteet ja palvelin tavoittavat toisensa VLANien yli reitittimen kautta.
+
+VAIHE 2: useampi toimipiste
+Toimipisteet TP1 ja TP2 lisättiin PK-toimipisteen rinnalle. Jokaisella toimipisteellä on oma kytkin ja reititin, ja ne yhdistetään PK-reitittimeen WAN-linkeillä omilla /30-aliverkoillaan. TP1:n myyntiverkko (VLAN 20, 10.2.20.0/24) ja TP2:n kehitysverkko (VLAN 30, 10.3.30.0/24) on kytketty trunkilla omaan reitittimeensä. Reitityksessä käytetään OSPF-protokollaa area 0:ssa, ja kaikki reitittimet muodostavat naapuruudet. TP1:n päätteet tavoittavat PK:n palvelimen, ja TP2:n päätteet tavoittavat sekä PK:n palvelimen että oman reitittimensä. EtherChannel kytkinten välille on vielä tekemättä, koska se vaatii toisen kytkimen toimipisteeseen.
+
