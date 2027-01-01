@@ -1,4 +1,4 @@
-Current configuration : 1038 bytes
+Current configuration : 1001 bytes
 !
 version 15.1
 service timestamps log datetime msec
@@ -42,7 +42,7 @@ spanning-tree mode pvst
 !
 !
 interface GigabitEthernet0/0
- description TP1-R1-TRUNk-TP1-SW1
+ description TP1-R1-TRUNK-TP1-SW1
  no ip address
  duplex auto
  speed auto
@@ -72,7 +72,6 @@ router ospf 1
  router-id 2.2.2.2
  log-adjacency-changes
  network 10.2.20.0 0.0.0.255 area 0
- network 172.16.1.0 0.0.0.255 area 0
  network 172.16.1.0 0.0.0.3 area 0
 !
 ip classless
