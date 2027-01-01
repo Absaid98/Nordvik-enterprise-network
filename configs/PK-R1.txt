@@ -1,4 +1,4 @@
-Current configuration : 1285 bytes
+Current configuration : 1358 bytes
 !
 version 15.1
 service timestamps log datetime msec
@@ -68,10 +68,10 @@ interface GigabitEthernet0/1
  speed auto
 !
 interface GigabitEthernet0/2
- no ip address
+ description PK-TP2-WAN
+ ip address 172.16.2.1 255.255.255.252
  duplex auto
  speed auto
- shutdown
 !
 interface Vlan1
  no ip address
@@ -84,6 +84,7 @@ router ospf 1
  network 10.1.20.0 0.0.0.255 area 0
  network 10.1.40.0 0.0.0.255 area 0
  network 172.16.1.0 0.0.0.3 area 0
+ network 172.16.2.0 0.0.0.3 area 0
 !
 ip classless
 !
